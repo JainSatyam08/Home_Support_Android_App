@@ -4,16 +4,27 @@ package com.example.homesupport.nav
 
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.navigation
 import androidx.navigation.navArgument
 import com.example.homeservices.ui.cancelrequest.CancelRequestScreen
+import com.example.homesupport.EMPLOYEE.screens.AddEmployeeScreenG
+import com.example.homesupport.EMPLOYEE.screens.AllRecentComplaintScreenG
+import com.example.homesupport.EMPLOYEE.screens.ComplaintsScreenG
 import com.example.homesupport.EMPLOYEE.screens.DashboardScreenG
+import com.example.homesupport.EMPLOYEE.screens.EmployeeAddedScreenG
 import com.example.homesupport.EMPLOYEE.screens.EmployeeLoginScreenG
+import com.example.homesupport.EMPLOYEE.screens.ProfileScreenG
+import com.example.homesupport.EMPLOYEE.screens.StaffScreenG
 import com.example.homesupport.location.LocationData
 import com.example.homesupport.screens.BookingConfirmedScreen
+import com.example.homesupport.screens.BookingRequestScreen
+import com.example.homesupport.screens.BookingSuccessScreen
 import com.example.homesupport.screens.CancellationConfirmedScreen
 import com.example.homesupport.screens.ContinueAsScreenG
 
@@ -59,7 +70,7 @@ fun AppNavGraph(navController: NavHostController,
             SignUpScreen(navController)
         }
         composable("user_dashboard") {
-            UserDashboard(navController,locationData)
+            UserDashboard(navController)
         }
         composable("requests") {
              MyRequests(navController)
@@ -110,10 +121,65 @@ fun AppNavGraph(navController: NavHostController,
         composable("cancel_confirm") {
             CancellationConfirmedScreen(navController)
         }
-        composable("employeeDashBoard/{name}") {
-            backStackEntry->
-            val employeeName=backStackEntry.arguments?.getString("name")?:"Warden"
-            DashboardScreenG(navController,employeeName)
+        composable("employeeDashBoard") {
+            DashboardScreenG(navController)
+        }
+
+        composable ("emp_staff"){
+            StaffScreenG(navController)
+        }
+        composable("emp_profile") {
+            ProfileScreenG(navController)
+        }
+        composable("emp_complaints") {
+            ComplaintsScreenG(navController)
+        }
+        composable("allRecentComplaint"){
+            AllRecentComplaintScreenG(navController)
+        }
+
+        composable("emp_add_employee") { AddEmployeeScreenG(navController) }
+        composable("emp_employee_added") { entry ->
+            // Add screen wala hi ViewModel chahiye, warna response null milega
+            val parentEntry = remember(entry) { navController.getBackStackEntry("emp_add_employee") }
+            EmployeeAddedScreenG(navController, hiltViewModel(parentEntry))
+        }
+
+        navigation(startDestination = "booking_form", route = "booking_graph") {
+
+            composable("booking_form") { entry ->
+                val parent = remember(entry) { navController.getBackStackEntry("booking_graph") }
+                val vm: BookingViewModel = hiltViewModel(parent)
+
+                BookingRequestScreen(
+                    viewModel = vm,
+                    onBack = { navController.popBackStack() },
+                    onBookingSuccess = {
+                        navController.navigate("booking_success") {
+                            popUpTo("booking_form") { inclusive = true }  // back won't return to the form
+                        }
+                    }
+                )
+            }
+
+            composable("booking_success") { entry ->
+                val parent = remember(entry) { navController.getBackStackEntry("booking_graph") }
+                val vm: BookingViewModel = hiltViewModel(parent)
+
+                BookingSuccessScreen(
+                    viewModel = vm,
+                    onTrackRequest = { ui ->
+                        navController.navigate("track_request/${ui.trackId}") {
+                            popUpTo("booking_graph") { inclusive = true }
+                        }
+                    },
+                    onBackToHome = {
+                        navController.navigate("home") {
+                            popUpTo("booking_graph") { inclusive = true }
+                        }
+                    }
+                )
+            }
         }
 
 

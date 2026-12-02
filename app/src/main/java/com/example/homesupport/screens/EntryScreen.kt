@@ -116,7 +116,7 @@ fun ContinueAsScreenG(navController: NavController) {
             RoleCardG(
                 title = "Company",
                 description = "Access company resources,\nmanage operations and more.",
-                avatarRes = R.drawable.technicianlogo,
+                avatarRes = R.drawable.company_avtar,
                 cardColor = PartnerCardBg,
                 avatarBgColor = PartnerAvatarBg,
                 accentColor = PartnerAccent,

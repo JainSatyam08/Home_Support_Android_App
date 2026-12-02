@@ -60,6 +60,26 @@ class BookingViewModel @Inject constructor(
     var address by mutableStateOf<String?>(null)
         private set
 
+    // ---------- NEW: hostel details ----------
+    var hostel by mutableStateOf("")
+        private set
+    var block by mutableStateOf("")
+        private set
+    var room by mutableStateOf("")
+        private set
+
+    fun updateHostel(value: String) {
+        hostel = value
+    }
+    fun updateBlock(value: String) {
+        block = value
+    }
+    fun updateRoom(value: String) {
+        room = value
+    }
+    // -----------------------------------------
+
+
 
 
     fun updateProblemType(value: String) {
@@ -122,33 +142,16 @@ class BookingViewModel @Inject constructor(
         longitude = null
 
         selectMediaUris = emptyList()
+
+        // NEW
+        hostel = ""
+        block = ""
+        room = ""
     }
     fun bookingRequest(){
         errorMessage=null
         viewModelScope.launch {
-            val locationResult = locationProvider.getFreshLocation()
-
-            if (locationResult !is LocationResult.Success) {
-                errorMessage = "Unable to fetch current location"
-                return@launch
-            }
-
-            val freshLocation = locationResult.location
-
-            val lat = freshLocation.latitude
-            val lng = freshLocation.longitude
-            val addr = freshLocation.address
-
-
-            latitude = lat
-            longitude = lng
-            address = addr
-            Log.d(
-                "BOOKING_LOCATION",
-                "lat=$latitude, lng=$longitude"
-            )
-
-            val slot = selectSlot ?: run {
+                val slot = selectSlot ?: run {
                 errorMessage = "Please select a time slot"
                 return@launch
             }
@@ -160,14 +163,17 @@ class BookingViewModel @Inject constructor(
                 problemDesc = problemDescription,
                 preferredDate = selectDate.toString(),
                 preferredSlot = slot.timeRange,
-                latitude = lat,
-                longitude = lng,
-                addressComplete = addr
+                hostel = hostel,
+                block = block,
+                room = room
             )
                 val response = bookingRepository.createBooking(request)
                 if (response.isSuccessful) {
                     bookingResponse = response.body()
                 } else {
+                    Log.d("NEW_BOOKING_API", "request=$request")
+                    Log.e("NEW_BOOKING_API", "code=${response.code()} errorBody=${response.errorBody()?.string()}")
+
                     when(response.code()){
                         400 -> errorMessage = "Invalid Booking Details"
                         401 -> errorMessage = "Session Expired. Please login again."
@@ -207,6 +213,7 @@ class BookingViewModel @Inject constructor(
         address = request.Address
         latitude = request.latitude
         longitude = request.longitude
+
 
         // New booking ke liye
         //selectDate = LocalDate.now()

@@ -6,7 +6,7 @@ data class BookingRequest(
     val problemDesc: String?,
     val preferredDate: String,
     val preferredSlot: String,
-    val latitude: Double,
-    val longitude: Double,
-    val addressComplete: String
+    val hostel:String,
+    val room:String,
+    val block: String
 )
