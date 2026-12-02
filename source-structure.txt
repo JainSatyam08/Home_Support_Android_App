@@ -1,0 +1,235 @@
+Folder PATH listing for volume OS
+Volume serial number is 465F-B12F
+C:\USERS\ASUS\DOCUMENTS\HOME_SUPPORT_ANDROID_APP\APP\SRC\MAIN\JAVA
+\---com
+    \---example
+        \---homesupport
+            |   HomeSupportApp.kt
+            |   MainActivity.kt
+            |   
+            +---Components
+            |   +---cancelconfirmscreen
+            |   |       CancelDetail.kt
+            |   |       HomeButton.kt
+            |   |       OtherCards.kt
+            |   |       SuccessHeader.kt
+            |   |       TopBar.kt
+            |   |       
+            |   +---cancelrequest
+            |   |       Badge.kt
+            |   |       BottomComponents.kt
+            |   |       RequestCancelReason.kt
+            |   |       RequestInfoCard.kt
+            |   |       TopBar.kt
+            |   |       
+            |   +---helpandsupport
+            |   |       CallandChat.kt
+            |   |       CallDialog.kt
+            |   |       FAQCard.kt
+            |   |       HeaderSection.kt
+            |   |       SearchBar.kt
+            |   |       
+            |   +---myrequestdetail
+            |   |       customerDetail.kt
+            |   |       helperfunctions.kt
+            |   |       locationSection.kt
+            |   |       requestId.kt
+            |   |       requestStatus.kt
+            |   |       scheduleCard.kt
+            |   |       serviceInformation.kt
+            |   |       topBar.kt
+            |   |       
+            |   +---myrequests
+            |   |       Header.kt
+            |   |       RequestCard.kt
+            |   |       RequestList.kt
+            |   |       ToggleButton.kt
+            |   |       
+            |   +---newrequest
+            |   |   |   ApplianceItem.kt
+            |   |   |   Header.kt
+            |   |   |   InputBoxes.kt
+            |   |   |   NewRequestColors.kt
+            |   |   |   ProceedButton.kt
+            |   |   |   
+            |   |   +---bookingconfirm
+            |   |   |       BookingActionButton.kt
+            |   |   |       BookingDetail.kt
+            |   |   |       BottomBar.kt
+            |   |   |       SuccessIndicator.kt
+            |   |   |       TopBar.kt
+            |   |   |       
+            |   |   \---schedulerequest
+            |   |           CalendarCard.kt
+            |   |           ConfirmbookingButton.kt
+            |   |           Header.kt
+            |   |           ScheduleScreenColr.kt
+            |   |           ServiceSummaryu.kt
+            |   |           TimeSlot.kt
+            |   |           
+            |   +---profile
+            |   |       Header.kt
+            |   |       LogOutSection.kt
+            |   |       MainContainer.kt
+            |   |       ProfileSection.kt
+            |   |       Screen.kt
+            |   |       SetttingMenu.kt
+            |   |       
+            |   +---signin
+            |   |       AppLogo.kt
+            |   |       ButtonsFunction.kt
+            |   |       InputField.kt
+            |   |       
+            |   \---UserDashBoard
+            |           BottomNavBar.kt
+            |           DashBoardHeader.kt
+            |           LocationBar.kt
+            |           Screen.kt
+            |           SearchBar.kt
+            |           ServiceCard.kt
+            |           SpecialFeature.kt
+            |           
+            +---data
+            |   \---local
+            |           DataStoreExtension.kt
+            |           DataStoreManager.kt
+            |           
+            +---di
+            |       NetworkModule.kt
+            |       
+            +---dto
+            |       AllServiceResponse.kt
+            |       ApiResponse.kt
+            |       BookingRequest.kt
+            |       BookingResponse.kt
+            |       CancelRequest.kt
+            |       CancelResponseDTO.kt
+            |       LoginRequest.kt
+            |       LoginResponse.kt
+            |       ServiceDetailResponse.kt
+            |       SignupRequest.kt
+            |       
+            +---EMPLOYEE
+            |   +---components
+            |   |   |   BottomBarModule.kt
+            |   |   |   
+            |   |   +---dashboardscreen
+            |   |   |   |   CategoryCard.kt
+            |   |   |   |   OverviewCard.kt
+            |   |   |   |   RecentComplaintCard.kt
+            |   |   |   |   TopBarG.kt
+            |   |   |   |   WelcomeCard.kt
+            |   |   |   |   
+            |   |   |   \---data
+            |   |   |           CategorySlice.kt
+            |   |   |           Compaint.kt
+            |   |   |           ComplaintCategory.kt
+            |   |   |           OverviewStat.kt
+            |   |   |           StatType.kt
+            |   |   |           TimeRange.kt
+            |   |   |           
+            |   |   +---loginscreen
+            |   |   |       LoginFormCard.kt
+            |   |   |       
+            |   |   \---staffscreen
+            |   +---dto
+            |   |   |   AllEmployeeDTO.kt
+            |   |   |   EmployeeLoginRequest.kt
+            |   |   |   EmployeeLoginResponse.kt
+            |   |   |   EmployeeSignUpRequest.kt
+            |   |   |   EmployeeSignUpResponse.kt
+            |   |   |   
+            |   |   \---DashBoardDTOs
+            |   |           DashBoardCountStatsResponse.kt
+            |   |           DashBoardRecentServiceResponse.kt
+            |   |           DashBoardServiceStatsResponse.kt
+            |   |           
+            |   +---network
+            |   |       EmployeeAuthApi.kt
+            |   |       
+            |   +---repository
+            |   |       AllEmployeeRepository.kt
+            |   |       DashBoardRepository.kt
+            |   |       EmployeeAuthRepository.kt
+            |   |       EmployeeSignUpRepository.kt
+            |   |       
+            |   +---screens
+            |   |       AddStaffScreen.kt
+            |   |       AllRecentComplaintScreen.kt
+            |   |       ComplaintScreen.kt
+            |   |       DashBoardScreen.kt
+            |   |       EmployeeAddedScreen.kt
+            |   |       loginScreen.kt
+            |   |       ProfileScreen.kt
+            |   |       StaffScreen.kt
+            |   |       
+            |   \---viewmodel
+            |           AddEmployeeViewModel.kt
+            |           AllEmployeeViewModel.kt
+            |           DashBoardViewModel.kt
+            |           EmployeeLoginViewModel.kt
+            |           
+            +---location
+            |       LocationCoordinator.kt
+            |       LocationData.kt
+            |       LocationGate.kt
+            |       LocationManager.kt
+            |       LocationProvider.kt
+            |       LocationResult.kt
+            |       LocationService.kt
+            |       PermissionManager.kt
+            |       
+            +---nav
+            |       NavGraph.kt
+            |       
+            +---network
+            |       AuthApi.kt
+            |       AuthInterceptor.kt
+            |       RetrofitInstance.kt
+            |       
+            +---permission
+            |       LocationPermission.kt
+            |       
+            +---repository
+            |       AllServiceRepository.kt
+            |       AuthRepository.kt
+            |       BookingRepository.kt
+            |       CancelRequestRepository.kt
+            |       ServiceDetailRepository.kt
+            |       
+            +---screens
+            |       BookingConfirmationScreen.kt
+            |       BookingSuccessScreen.kt
+            |       BottomNavItem.kt
+            |       CancelRequestConfirmationScreen.kt
+            |       CancelRequestScreen.kt
+            |       EntryScreen.kt
+            |       HelpSupportScreen.kt
+            |       MyRequestDetailScreen.kt
+            |       MyRequests.kt
+            |       NewBookingRequestScreen.kt
+            |       NewRequestScreen.kt
+            |       Profile.kt
+            |       ScheduleScreen.kt
+            |       SignInScreen.kt
+            |       SignUpScreen.kt
+            |       SplashScreen.kt
+            |       TrackRequestScreen.kt
+            |       UserDashBoard.kt
+            |       
+            +---ui
+            |   \---theme
+            |           Color.kt
+            |           Theme.kt
+            |           Type.kt
+            |           
+            \---viewmodel
+                    AllRequestViewModel.kt
+                    BookingViewModel.kt
+                    CancelRequestViewModel.kt
+                    LoginViewModel.kt
+                    LogoutViewModel.kt
+                    RequestDetailViewModel.kt
+                    SignupViewModel.kt
+                    SplashScreenViewModel.kt
+                    
